@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f6b4f">
+<title>Carnet — Sport & Nutrition</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232f6b4f'/%3E%3Cpath d='M13 2 4 14h7l-1 8 10-12h-7l1-8z' fill='white'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232f6b4f'/%3E%3Cpath d='M13 2 4 14h7l-1 8 10-12h-7l1-8z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="eyebrow">27 juillet → 20 septembre 2026 · 8 semaines</div>
+  <h1>Carnet de route</h1>
+  <p class="subtitle">Sèche en douceur — course à pied & muscu maison, sans se cramer</p>
+</header>
+
+<nav class="tabs" id="mainTabs">
+  <button class="tab-btn active" data-tab="programme">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8z"/></svg>
+    Programme
+  </button>
+  <button class="tab-btn" data-tab="courses">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M4 8h16l-2 12H6L4 8z"/><path d="M7.5 8a4.5 4.5 0 0 1 9 0"/><path d="M9.5 11.5v5M14.5 11.5v5"/></svg>
+    Courses
+  </button>
+  <button class="tab-btn" data-tab="calculette">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18 16 10"/><circle cx="12" cy="18" r="1.4"/></svg>
+    Calories
+  </button>
+</nav>
+
+<main>
+
+  <!-- PROGRAMME -->
+  <section id="programme" class="tab-panel active">
+    <div id="weekNav"></div>
+    <div class="day-path" id="daySelector"></div>
+    <div id="dayContent"></div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses" class="tab-panel">
+    <div class="courses-header">
+      <h2>Liste de courses</h2>
+      <button id="resetCourses" class="btn-secondary">Réinitialiser</button>
+    </div>
+    <p class="hint" id="groceryWeekLabel"></p>
+    <div id="groceryList"></div>
+  </section>
+
+  <!-- CALCULETTE -->
+  <section id="calculette" class="tab-panel">
+    <h2>Tes besoins caloriques</h2>
+    <p class="hint">Pour ajuster les portions du programme à ton objectif de perte de poids en douceur (~0.3 à 0.5 kg/semaine).</p>
+    <form id="tdeeForm" class="tdee-form">
+      <label>Sexe
+        <select id="sexe">
+          <option value="homme">Homme</option>
+          <option value="femme">Femme</option>
+        </select>
+      </label>
+      <label>Âge (ans)
+        <input type="number" id="age" min="12" max="90" value="30" required>
+      </label>
+      <label>Taille (cm)
+        <input type="number" id="taille" min="120" max="230" value="188" required>
+      </label>
+      <label>Poids (kg)
+        <input type="number" id="poids" min="30" max="250" step="0.1" value="88" required>
+      </label>
+      <button type="submit" class="btn-primary">Calculer</button>
+    </form>
+    <div id="tdeeResult" class="tdee-result"></div>
+  </section>
+
+</main>
+
+<footer>
+  Programme indicatif — écoute ton corps, adapte les charges/distances progressivement. Pas de conseil médical.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
